@@ -11,7 +11,8 @@
         @livewireStyles
     </head>
     <body>
-        {{ $slot }}
+        {{ $slot ?? '' }}
+        @yield('content')
 
         @livewireScriptConfig
     </body>
