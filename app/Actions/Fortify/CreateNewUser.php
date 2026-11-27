@@ -23,7 +23,6 @@ class CreateNewUser implements CreatesNewUsers
     public function create(array $input): User
     {
         Validator::make($input, [
-            'name' => ['required', 'string', 'max:255'],
             'username' => [
                 'required',
                 'string',
@@ -34,7 +33,6 @@ class CreateNewUser implements CreatesNewUsers
         ])->validate();
 
         return User::create([
-            'name' => $input['name'],
             'username' => $input['username'],
             'password' => Hash::make($input['password']),
         ]);
