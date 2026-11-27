@@ -90,8 +90,6 @@ return [
 
     'features' => [
         Features::registration(),
-        Features::updateProfileInformation(),
-        Features::updatePasswords(),
     ],
 
 ];
