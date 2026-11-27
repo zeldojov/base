@@ -3,7 +3,6 @@
 namespace App\Providers;
 
 use App\Actions\Fortify\CreateNewUser;
-use App\Actions\Fortify\ResetUserPassword;
 use App\Actions\Fortify\UpdateUserPassword;
 use App\Actions\Fortify\UpdateUserProfileInformation;
 use Illuminate\Cache\RateLimiting\Limit;
@@ -31,7 +30,6 @@ class FortifyServiceProvider extends ServiceProvider
         Fortify::createUsersUsing(CreateNewUser::class);
         Fortify::updateUserProfileInformationUsing(UpdateUserProfileInformation::class);
         Fortify::updateUserPasswordsUsing(UpdateUserPassword::class);
-        Fortify::resetUserPasswordsUsing(ResetUserPassword::class);
 
         RateLimiter::for('login', function (Request $request) {
             $throttleKey = Str::transliterate(Str::lower($request->input(Fortify::username())) . '|' . $request->ip());
@@ -45,18 +43,6 @@ class FortifyServiceProvider extends ServiceProvider
 
         Fortify::registerView(function () {
             return view('pages.auth.⚡register');
-        });
-
-        Fortify::requestPasswordResetLinkView(function () {
-            return view('pages.auth.⚡forgot-password');
-        });
-
-        Fortify::resetPasswordView(function (Request $request) {
-            return view('pages.auth.⚡reset-password', ['request' => $request]);
-        });
-
-        Fortify::verifyEmailView(function () {
-            return view('pages.auth.⚡verify-email');
         });
 
         Fortify::confirmPasswordView(function () {
